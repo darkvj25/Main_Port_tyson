@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>John Mickhail Encela - Web Developer Portfolio</title>
+    <meta name="author" content="John Mickhail Encela" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <meta property="og:title" content="John Mickhail Encela - Web Developer Portfolio" />
+    <meta property="og:description" content="Web Developer Portfolio" />
+    <meta property="og:type" content="website" />
+  </head>
+
+  <body>
+    <!-- Gaming-style live wallpaper -->
+    <div class="live-wallpaper" id="live-wallpaper" aria-hidden="true">
+      <div class="live-wallpaper__orbs">
+        <span class="live-wallpaper__orb live-wallpaper__orb--1"></span>
+        <span class="live-wallpaper__orb live-wallpaper__orb--2"></span>
+        <span class="live-wallpaper__orb live-wallpaper__orb--3"></span>
+      </div>
+      <canvas class="live-wallpaper__canvas" id="live-wallpaper-canvas"></canvas>
+      <div class="live-wallpaper__grid"></div>
+      <div class="live-wallpaper__vignette"></div>
+    </div>
+
+    <!-- Page Loader / Entrance Animation -->
+    <div class="loader" id="loader">
+      <div class="loader-bg" id="loader-bg"></div>
+      <canvas class="loader-particles" id="loader-particles" aria-hidden="true"></canvas>
+      <div class="loader-scan-sweep" aria-hidden="true"></div>
+
+      <div class="loader-hud" aria-hidden="true">
+        <span class="loader-hud__corner loader-hud__corner--tl"></span>
+        <span class="loader-hud__corner loader-hud__corner--tr"></span>
+        <span class="loader-hud__corner loader-hud__corner--bl"></span>
+        <span class="loader-hud__corner loader-hud__corner--br"></span>
+        <span class="loader-hud__label loader-hud__label--tl">BOOT_SEQ</span>
+        <span class="loader-hud__label loader-hud__label--tr" id="loader-hud-mem">MEM: OK</span>
+        <span class="loader-hud__label loader-hud__label--bl">NET: SYNC</span>
+        <span class="loader-hud__label loader-hud__label--br">UID: Tyson</span>
+        <div class="loader-hud__crosshair"></div>
+      </div>
+
+      <div class="loader-crack" aria-hidden="true">
+        <div class="crack-static"></div>
+        <div class="crack-rgb-burst"></div>
+        <div class="crack-impact-ring"></div>
+        <div class="crack-flash"></div>
+        <svg class="crack-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="crack-line" d="M50 50 L51 44 L49 36 L52 24 L48 10 L50 0" />
+          <path class="crack-line" d="M50 50 L54 48 L62 49 L74 46 L88 42 L100 44" />
+          <path class="crack-line" d="M50 50 L48 54 L49 64 L47 76 L50 88 L50 100" />
+          <path class="crack-line" d="M50 50 L46 52 L38 50 L26 52 L12 48 L0 50" />
+          <path class="crack-line" d="M50 50 L55 46 L60 40 L68 32 L76 22 L82 12" />
+          <path class="crack-line" d="M50 50 L45 55 L40 62 L32 72 L24 82 L18 92" />
+          <path class="crack-line" d="M50 50 L56 54 L64 60 L72 70 L78 80" />
+          <path class="crack-line" d="M50 50 L44 46 L36 40 L28 30 L22 20" />
+          <path class="crack-line crack-line--thin" d="M50 50 L52 52 L54 58 L53 65" />
+          <path class="crack-line crack-line--thin" d="M50 50 L48 48 L44 44 L40 40" />
+          <path class="crack-line crack-line--thin" d="M50 50 L56 50 L60 54 L58 60" />
+          <path class="crack-line crack-line--thin" d="M50 50 L46 54 L42 58 L38 64" />
+        </svg>
+        <div class="crack-shard crack-shard--tl"></div>
+        <div class="crack-shard crack-shard--tr"></div>
+        <div class="crack-shard crack-shard--bl"></div>
+        <div class="crack-shard crack-shard--br"></div>
+        <div class="crack-shard crack-shard--center"></div>
+      </div>
+
+      <div class="loader-iris" id="loader-iris" aria-hidden="true"></div>
+      <div class="loader-access-granted" id="loader-access-granted" aria-hidden="true">ACCESS GRANTED</div>
+
+      <div class="loader-content" id="loader-parallax">
+        <div class="loader-logo loader-logo--enter">
+          <span class="logo-text" data-text="Tyson">Tyson</span>
+        </div>
+        <div class="loader-status-line">
+          <span class="loader-status" id="loader-status"></span><span class="loader-cursor" aria-hidden="true">_</span>
+        </div>
+        <ul class="loader-modules" id="loader-modules" aria-hidden="true"></ul>
+        <div class="loader-bar-container">
+          <div class="loader-bar" id="loader-bar"></div>
+          <div class="loader-glitch" id="loader-glitch-bar"></div>
+        </div>
+        <div class="loader-percentage" id="loader-percentage">0%</div>
+      </div>
+
+      <button type="button" class="loader-audio-gate" id="loader-audio-gate" aria-label="Start intro">
+        <span class="loader-audio-gate__hint">CLICK OR TAP FOR SOUND</span>
+      </button>
+    </div>
+
+    <!-- Custom Cursor Elements -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- HUD Overlay (scanlines/noise) -->
+    <div class="hud-overlay" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="#home">
+            <span class="logo-text">Tyson</span>
+          </a>
+        </div>
+        
+        <ul class="nav-menu" id="nav-menu">
+          <span class="nav-reticle" aria-hidden="true"></span>
+          <li class="nav-item">
+            <a href="#home" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="#about" class="nav-link">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="#projects" class="nav-link">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a href="#skills" class="nav-link">Skills</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">Contact</a>
+          </li>
+        </ul>
+
+        <div class="nav-controls">
+          <div class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-sun"></i>
+            <i class="fas fa-moon"></i>
+          </div>
+          
+          <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HUD Scroll Progress -->
+    <div class="hud-progress" aria-hidden="true">
+      <div class="hud-progress__bar"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home" data-intro-hero>
+      <!-- Parallax Background Image -->
+      <div class="hero-image-bg parallax-shape" data-speed="0.1">
+        <img src="workspace.jpg" alt="Developer Workspace">
+      </div>
+
+      <!-- Parallax Background Shapes -->
+      <div class="parallax-shape shape-1" data-speed="0.1"></div>
+      <div class="parallax-shape shape-2" data-speed="0.2"></div>
+      <div class="parallax-shape shape-3" data-speed="0.15"></div>
+
+      <div class="hero-container">
+        <div class="hero-content hud-panel hud-corners" data-aos="fade-up" data-aos-duration="1000" data-speed="0.4">
+          <div class="hero-text">
+            <div class="hero-status">
+              <span class="status-chip" data-state="ok"><i></i><span>SYSTEM: ONLINE</span></span>
+              <span class="status-chip" data-state="warn"><i></i><span>BUILD: PORTFOLIO</span></span>
+            </div>
+            <h1 class="hero-title">
+              Hi, I'm <span class="gradient-text">John Mickhail Encela</span>
+            </h1>
+            <h2 class="hero-subtitle">Aspiring Web Developer</h2>
+            <p class="hero-description">
+              I’m an entry-level developer passionate about building simple, user-friendly websites using HTML, PHP, and MySQL. I enjoy learning new technologies and turning ideas into working solutions.
+            </p>
+            <div class="hero-buttons">
+              <a href="#projects" class="btn btn-primary">
+                <span>View My Work</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="path-to-your-resume.pdf" class="btn btn-secondary" target="_blank">
+                <i class="fas fa-file-download"></i>
+                <span>Download CV</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-visual" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+          <div class="floating-card-wrapper">
+            <div class="floating-card">
+              <div class="card-glow"></div>
+              <div class="code-snippet">
+              <div class="code-header">
+                <div class="code-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+              <div class="code-content">
+                <div class="code-line">
+                  <span class="code-keyword">const</span>
+                  <span class="code-variable">developer</span>
+                  <span class="code-operator">=</span>
+                  <span class="code-bracket">{</span>
+                </div>
+                <div class="code-line">
+                  <span class="code-property">name:</span>
+                  <span class="code-string">'John Mickhail Encela'</span>,
+                </div>
+                <div class="code-line">
+                  <span class="code-property">skills:</span>
+                  <span class="code-bracket">[</span>
+                  <span class="code-string">'HTML'</span>,
+                  <span class="code-string">'CSS'</span>,
+                  <span class="code-string">'PHP'</span>,
+                  <span class="code-string">'MySQL'</span>,
+                  <span class="code-string">'Java'</span>
+                  <span class="code-bracket">]</span>,
+                </div>
+
+                <div class="code-line">
+  <span class="code-property">passion:</span>
+  <span class="code-string">'Building Functional and User-Friendly Websites'</span>
+</div>
+
+                <div class="code-line">
+                  <span class="code-bracket">}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="1500">
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+        <span>Scroll Down</span>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="parallax-shape shape-1" data-speed="0.05" style="top: 10%; left: 5%; width: 200px; height: 200px; opacity: 0.05;"></div>
+      <div class="parallax-shape shape-3" data-speed="0.1" style="bottom: 10%; right: 5%; width: 150px; height: 150px; opacity: 0.05;"></div>
+
+      <div class="container">
+
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-outline-text">ABOUT</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-subtitle">Get to know more about who I am and what I do</p>
+        </div>
+        
+        <div class="about-content">
+          <div class="about-image" data-aos="zoom-in-right" data-aos-duration="1200">
+
+            <div class="image-container">
+              <img src="prof.png" alt="John Mickhail Encela" class="profile-image">
+              <div class="image-overlay"></div>
+            </div>
+          </div>
+          
+          <div class="about-text" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+
+  <h3>Aspiring Developer & Tech Enthusiast</h3>
+  <p>
+    I’m a recent IT graduate with a strong foundation in web development and a growing passion for clean, user-friendly design. 
+    I enjoy creating simple yet effective digital experiences using HTML, PHP, Java, and MySQL.
+  </p>
+  <p>
+    My journey started with a curiosity for how websites and systems work, which led me to explore both front-end and back-end development. 
+    I’m eager to keep learning and apply my skills to real-world projects that make a difference.
+  </p>
+
+
+            <div class="about-stats">
+  <div class="stat-item">
+    <span class="stat-number">10+</span>
+    <span class="stat-label">Academic Projects</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">1</span>
+    <span class="stat-label">Year of Hands-On Learning</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">100%</span>
+    <span class="stat-label">Passion for Growth</span>
+  </div>
+</div>
+
+            
+            <div class="about-buttons">
+              <a href="#contact" class="btn btn-primary">
+                <span>Hire Me</span>
+                <i class="fas fa-user-plus"></i>
+              </a>
+           
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+<section class="projects" id="projects">
+  <div class="parallax-shape shape-2" data-speed="0.08" style="top: 20%; right: -50px; width: 300px; height: 300px; opacity: 0.03;"></div>
+
+  <div class="container">
+
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-outline-text">WORKS</span>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">Some of the projects I built during my academic journey</p>
+    </div>
+    
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <div class="project-card" data-aos="zoom-in-up" data-aos-duration="1000">
+        <button class="project-open" type="button" aria-label="Open PensionPOS System gallery"></button>
+
+        <div class="project-image dual-mockup">
+          <div class="mockup-bg">
+            <img src="pension_grid.png" alt="PensionPOS Grid">
+          </div>
+          <div class="mockup-fg">
+            <img src="pension_login.png" alt="PensionPOS Login">
+          </div>
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">PensionPOS System</h3>
+          <p class="project-description">
+            A full-stack hospitality management solution designed for high-turnover establishments. It features a real-time room status grid (Available, Occupied, Cleaning), a robust cash shift management system for staff accountability, and a dynamic billing engine that handles hourly extensions and automated tax calculations.          </p>
+          <div class="project-tech">
+            <span class="tech-tag">PHP</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">HTML/CSS</span>
+            <span class="tech-tag">REST API</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card" data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="200">
+        <button class="project-open" type="button" aria-label="Open RetailPOS System gallery"></button>
+
+        <div class="project-image dual-mockup">
+          <div class="mockup-bg">
+            <img src="pos_terminal.png" alt="RetailPOS Terminal">
+          </div>
+          <div class="mockup-fg">
+            <img src="pos_login.png" alt="RetailPOS Login">
+          </div>
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">RetailPOS System</h3>
+          <p class="project-description">
+            RetailPOS is a robust, web-based management solution tailored for modern retail operations. It combines a high-speed Point of Sale interface with deep back-office controls, designed specifically to handle the complexities of multi-location businesses.
+            Core Capabilities:
+            •
+            Granular Inventory Lifecycle: Manages the entire journey of stock, from Supplier Deliveries (with draft/confirm workflows and payment tracking) to Branch Transfers and final sales. Supports complex product variants with unique barcodes and pricing.
+            •
+            Financial & Expense Tracking: Goes beyond simple sales by integrating a dedicated Expenses module and GCash Transaction manager, allowing businesses to track cash flow from utilities, rent, and digital service fees in real-time.
+            •
+            Shift & Cashier Accountability: Features a strict Shift Management system that tracks starting balances, expected vs. actual sales, and automated cash-on-hand calculations to prevent discrepancies.
+            •
+            Operational Transparency: Includes a comprehensive Activity Log that records every sensitive action (saves, confirms, deletes) with a "before and after" snapshot for full auditability.
+            •
+            Localized for Growth: Built with native support for Philippine retail contexts (e.g., GCash integration, VAT/Fee handling) and a responsive, dark-themed UI for a professional desktop or tablet experience.
+          </p>
+          <div class="project-tech">
+            <span class="tech-tag">PHP</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Tailwind CSS</span>
+            <span class="tech-tag">Fetch API</span>
+            <span class="tech-tag">Bootstrap Icons</span>
+            <span class="tech-tag">CSS Grid & Flexbox</span>
+            <span class="tech-tag">Dark Mode</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card" data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="400">
+        <button class="project-open" type="button" aria-label="Open ProfitMonitor System gallery"></button>
+
+        <div class="project-image dual-mockup">
+          <div class="mockup-bg">
+            <img src="profit_dash.png" alt="ProfitMonitor Dashboard">
+          </div>
+          <div class="mockup-fg">
+            <img src="profit_page.png" alt="ProfitMonitor Login">
+          </div>
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">ProfitMonitor System</h3>
+          <p class="project-description">
+            A comprehensive inventory and sales management system designed for retail. Features a high-speed POS interface for receipt encoding, automated profit/margin calculation, and real-time inventory tracking with low-stock alerts. Includes a "Shift Closing" module to reconcile system sales with physical cash.          </p>
+          <div class="project-tech">
+            <span class="tech-tag">PHP</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Chart.js</span>
+            <span class="tech-tag">Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card" data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="600">
+        <button class="project-open" type="button" aria-label="Open Service Reservation & Monitoring System gallery"></button>
+        <div class="project-image dual-mockup">
+          <div class="mockup-bg">
+            <img src="samlou_dash.png" alt="Project 4 Background">
+          </div>
+          <div class="mockup-fg">
+            <img src="samlou_land.png" alt="Project 4 Foreground">
+          </div>
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Service Reservation & Monitoring System</h3>
+          <p class="project-description">
+            A robust web-based management application designed to streamline the scheduling and tracking of communal resources for the local government of Irosin. It automates the reservation lifecycle for service trucks, tents, and parabolics, featuring real-time status monitoring, conflict detection, and interactive map-based tracking across 28 barangays. Built with a Progressive Web App (PWA) architecture, it ensures reliable offline access and data integrity for public service accountability.          </p>
+          <div class="project-tech">
+            <span class="tech-tag">Java</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">PWA</span>
+            <span class="tech-tag">PHP</span>
+            <span class="tech-tag">BOOTSTRAP5</span>
+            <span class="tech-tag">LEAFLET</span>
+            <span class="tech-tag">PDO</span>
+
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card" data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="800">
+        <button class="project-open" type="button" aria-label="Open Ice Cream POS System gallery"></button>
+        <div class="project-image dual-mockup">
+          <div class="mockup-bg">
+            <img src="ice_pos.png" alt="Ice Cream POS Background">
+          </div>
+          <div class="mockup-fg">
+            <img src="ice_login.png" alt="Ice Cream POS Foreground">
+          </div>
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Ice Cream POS System</h3>
+          <p class="project-description">
+            A modern, web-based Point-of-Sale (POS) system tailored for ice cream parlors. It streamlines the ordering process with features for real-time inventory tracking, category-based product management, and multi-role access for Admins and Cashiers. The system supports various payment methods including Cash, GCash, and Maya, ensuring a seamless checkout experience for both dine-in and takeout customers.          </p>
+          <div class="project-tech">
+            <span class="tech-tag">PHP</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Bootstrap</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="project-card" data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="1000">
+        <button class="project-open" type="button" aria-label="Open Fin: Smart Expense Tracker gallery"></button>
+        <div class="project-image dual-mockup">
+          <div class="mockup-bg">
+            <img src="expense_dash.png" alt="Student System Background">
+          </div>
+          <div class="mockup-fg">
+            <img src="expense_login.png" alt="Student System Foreground">
+          </div>
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Fin: Smart Expense Tracker</h3>
+          <p class="project-description">
+            A modern, AI-powered financial management system designed to simplify expense tracking. Featuring "Fin," an interactive assistant that provides real-time guidance, budget insights, and smart notifications to help you master your personal finances through a seamless PWA experience.          </p>
+          <div class="project-tech">
+            <span class="tech-tag">JAVASCRIPT</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">PHP</span>
+            <span class="tech-tag">TAILWIND CSS</span>
+            <span class="tech-tag">PWA</span>
+            <span class="tech-tag">AI ASSISTANT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 7 -->
+
+    </div>
+  </div>
+</section>
+
+    <!-- Skills Section -->
+<section class="skills" id="skills">
+  <div class="parallax-shape shape-1" data-speed="0.1" style="top: -50px; left: 10%; width: 250px; height: 250px; opacity: 0.04;"></div>
+
+  <div class="container">
+
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-outline-text">SKILLS</span>
+      <h2 class="section-title">Skills & Expertise</h2>
+      <p class="section-subtitle">Technologies and tools I’ve learned and worked with</p>
+    </div>
+    
+    <div class="skills-content">
+      <div class="skills-categories">
+        
+        <!-- Frontend Development -->
+        <div class="skill-category" data-aos="fade-up" data-aos-duration="800">
+          <div class="category-header">
+            <i class="fas fa-code"></i>
+            <h3>Frontend Development</h3>
+          </div>
+          <div class="skills-list">
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">HTML5</span>
+                <span class="skill-percentage">90%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="90%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">CSS3</span>
+                <span class="skill-percentage">85%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="85%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">Basic JavaScript</span>
+                <span class="skill-percentage">70%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="70%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend Development -->
+        <div class="skill-category" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+          <div class="category-header">
+            <i class="fas fa-server"></i>
+            <h3>Backend Development</h3>
+          </div>
+          <div class="skills-list">
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">PHP</span>
+                <span class="skill-percentage">80%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="80%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">Java</span>
+                <span class="skill-percentage">75%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="75%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">MySQL</span>
+                <span class="skill-percentage">85%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="85%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools & Troubleshooting -->
+        <div class="skill-category" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+          <div class="category-header">
+            <i class="fas fa-tools"></i>
+            <h3>Tools & Troubleshooting</h3>
+          </div>
+          <div class="skills-list">
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">Visual Studio Code / NetBeans</span>
+                <span class="skill-percentage">85%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="85%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">XAMPP / phpMyAdmin</span>
+                <span class="skill-percentage">80%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="80%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">Basic PC Troubleshooting</span>
+                <span class="skill-percentage">75%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="75%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+    <div class="container">
+  <div class="section-header" data-aos="fade-up">
+    <span class="section-outline-text">CONTACT</span>
+    <h2 class="section-title">Let’s Work Together</h2>
+    <p class="section-subtitle">I’m open to internships, freelance projects, or collaborations. Let’s build something great together!</p>
+  </div>
+
+        
+        <div class="contact-content">
+  <div class="contact-info" data-aos="fade-right" data-aos-duration="1000">
+    <h3>Get In Touch</h3>
+    <p>
+      I'm open to opportunities, internships, freelance work, or simply connecting with fellow developers and tech enthusiasts. 
+      Whether you have a project idea or just want to chat, feel free to drop a message!
+    </p>
+            
+            <div class="contact-details">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-text">
+                  <h4>Email</h4>
+                  <p>balandoy18@gmail.com</p>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-phone"></i>
+                </div>
+                <div class="contact-text">
+                  <h4>Phone</h4>
+                  <p>+6393 0093 0835</p>
+                  <p>+6399 2261 1995</p>
+                  <a href="https://api.whatsapp.com/send?phone=639922611995" target="_blank" class="whatsapp-link">
+                    <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                  </a>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-text">
+                  <h4>Location</h4>
+                  <p>Purok 2, Gabao Irosin Sorsogon</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="social-links">
+              <a href="https://www.linkedin.com/in/van-jasper-benzon-626445278" class="social-link">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="https://github.com/darkvj25/" class="social-link">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="https://www.facebook.com/benzonvanjasper" class="social-link">
+                <i class="fab fa-facebook"></i>
+              </a>
+              <a href="https://api.whatsapp.com/send?phone=639922611995" class="social-link" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+              </a>
+         
+            </div>
+          </div>
+          
+          <div class="contact-form" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+            <form action="https://formspree.io/f/your-form-id" method="POST" id="contact-form">
+              <div class="form-group">
+                <input type="text" name="name" id="name" required>
+                <label for="name">Your Name</label>
+              </div>
+              
+              <div class="form-group">
+                <input type="email" name="email" id="email" required>
+                <label for="email">Your Email</label>
+              </div>
+              
+              <div class="form-group">
+                <input type="text" name="subject" id="subject" required>
+                <label for="subject">Subject</label>
+              </div>
+              
+              <div class="form-group">
+                <textarea name="message" id="message" rows="5" required></textarea>
+                <label for="message">Your Message</label>
+              </div>
+              
+              <button type="submit" class="btn btn-primary btn-full">
+                <span>Send Message</span>
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-logo">
+            <span class="logo-text">Tyson</span>
+          </div>
+          <p class="footer-text">
+            Thanks for visiting my portfolio. Let's create something amazing together!
+          </p>
+          <div class="footer-social">
+            <a href="https://www.linkedin.com/in/van-jasper-benzon-626445278" class="social-link">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/darkvj25" class="social-link">
+              <i class="fab fa-github"></i>
+            </a>
+          <a href="https://www.facebook.com/benzonvanjasper" class="social-link">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="https://api.whatsapp.com/send?phone=639922611995" class="social-link" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 John Mickhail Encela. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Image Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-modal">
+      <button class="lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous Image">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="lightbox-nav lightbox-next" aria-label="Next Image">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <div class="lightbox-content">
+        <img id="lightbox-img" src="" alt="Full View">
+      </div>
+      <div class="lightbox-info">
+        <h3 id="lightbox-title"></h3>
+        <div class="desc-container">
+          <p id="lightbox-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
